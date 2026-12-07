@@ -69,13 +69,26 @@ impl Default for AppConfig {
     }
 }
 
+fn legacy_config_path() -> Option<std::path::PathBuf> {
+    std::env::current_exe().ok()
+        .and_then(|e| e.parent().map(|d| d.join("voicetype-config.json")))
+}
+
+/// 設定檔存放於 %APPDATA%\VoiceType（任何安裝位置皆可寫入，升級／重裝不遺失）
 fn get_config_path() -> std::path::PathBuf {
-    // 以執行檔所在資料夾為準（開機自啟動時工作目錄不是程式資料夾）
-    let mut p = std::env::current_exe()
-        .ok()
-        .and_then(|e| e.parent().map(|d| d.to_path_buf()))
-        .unwrap_or_else(|| std::env::current_dir().unwrap_or_default());
-    p.push("voicetype-config.json");
+    let base = std::env::var_os("APPDATA")
+        .map(std::path::PathBuf::from)
+        .or_else(|| std::env::current_exe().ok().and_then(|e| e.parent().map(|d| d.to_path_buf())))
+        .unwrap_or_default();
+    let dir = base.join("VoiceType");
+    let _ = std::fs::create_dir_all(&dir);
+    let p = dir.join("voicetype-config.json");
+    // 舊版相容：若新位置沒有、但 exe 旁有舊設定檔，自動搬移
+    if !p.exists() {
+        if let Some(old) = legacy_config_path() {
+            if old.exists() { let _ = std::fs::copy(&old, &p); }
+        }
+    }
     p
 }
 

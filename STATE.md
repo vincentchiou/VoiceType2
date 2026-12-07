@@ -73,8 +73,8 @@ team_execution:
   next: "持續收集使用者回饋；下一階段規劃系統列背景最小化常駐圖示 (System Tray)"
 ```
 
-## 2026-12-07 hotfix
-- 根因：get_config_path 使用 current_dir，開機自啟動時讀不到設定。已改用 current_exe 所在資料夾並重新編譯部署。
-- 風險：autostart 指向 H: 雲端硬碟路徑，開機可能未掛載；建議安裝版。
-- 驗證限制：僅確認程式於 System32 工作目錄可啟動，未實際錄音測試 F9，請使用者實測。
+## 2026-12-07 hotfix & UI 改版
+- 根因：原本使用 `current_dir` 讀取設定且無靜態 CRT；已改用 `%APPDATA%\VoiceType\voicetype-config.json`（含舊版自動搬移）與 `+crt-static` 靜態連結，並新增 `一鍵安裝.bat` 與 `currentUser` NSIS 設定。
+- 美工 UI：移除 `index.css` 紫色漸層背景，改用 `#f1f5f9` 淺灰底＋純白卡片與高對比深色文字，修正紫底灰字不易辨識問題。
+- 風險：autostart 若指向 H: 雲端硬碟仍可能受開機掛載時機影響，建議新電腦使用安裝版。
 

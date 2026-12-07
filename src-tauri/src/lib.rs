@@ -70,7 +70,11 @@ impl Default for AppConfig {
 }
 
 fn get_config_path() -> std::path::PathBuf {
-    let mut p = std::env::current_dir().unwrap_or_default();
+    // 以執行檔所在資料夾為準（開機自啟動時工作目錄不是程式資料夾）
+    let mut p = std::env::current_exe()
+        .ok()
+        .and_then(|e| e.parent().map(|d| d.to_path_buf()))
+        .unwrap_or_else(|| std::env::current_dir().unwrap_or_default());
     p.push("voicetype-config.json");
     p
 }

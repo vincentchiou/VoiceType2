@@ -72,3 +72,9 @@ team_execution:
   blockers: []
   next: "持續收集使用者回饋；下一階段規劃系統列背景最小化常駐圖示 (System Tray)"
 ```
+
+## 2026-12-07 hotfix
+- 根因：get_config_path 使用 current_dir，開機自啟動時讀不到設定。已改用 current_exe 所在資料夾並重新編譯部署。
+- 風險：autostart 指向 H: 雲端硬碟路徑，開機可能未掛載；建議安裝版。
+- 驗證限制：僅確認程式於 System32 工作目錄可啟動，未實際錄音測試 F9，請使用者實測。
+

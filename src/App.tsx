@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { invoke } from '@tauri-apps/api/core'
 import { listen } from '@tauri-apps/api/event'
+import { Mic, Square, Settings, History, Trash2, ArrowLeft, Sparkles } from 'lucide-react'
 
 interface AppConfig {
   groq_api_key: string
@@ -63,7 +64,7 @@ function App() {
       const result = await invoke<{ audio_path: string; duration: number }>('stop_recording')
       setStatus(`轉錄與校正中 (${result.duration}秒)...`)
       const text = await invoke<string>('transcribe', { audioPath: result.audio_path })
-      setStatus(`完成！已貼上: ${text.substring(0, 28)}${text.length > 28 ? '...' : ''}`)
+      setStatus(`完成！已貼上: ${text.substring(0, 26)}${text.length > 26 ? '...' : ''}`)
       refreshHistory()
     } catch (err) {
       setStatus(`錯誤: ${err}`)
@@ -178,10 +179,8 @@ function App() {
     ? { background: '#f0fdf4', border: '1px solid #86efac', color: '#15803d' }
     : { background: '#f8fafc', border: '1px solid #cbd5e1', color: '#0f172a' }
 
-  // 外層淺灰畫布 + 高對比純白卡片
   const shellStyle: React.CSSProperties = {
     minHeight: '100vh',
-    background: '#f1f5f9',
     padding: '14px',
     display: 'flex',
     alignItems: 'center',
@@ -192,25 +191,52 @@ function App() {
     width: '100%',
     maxWidth: '372px',
     background: '#ffffff',
-    borderRadius: '16px',
-    border: '1px solid #e2e8f0',
-    boxShadow: '0 4px 20px rgba(15, 23, 42, 0.08)',
-    padding: '20px',
+    borderRadius: '20px',
+    border: '1px solid rgba(226, 232, 240, 0.9)',
+    boxShadow: '0 12px 32px rgba(30, 41, 59, 0.08), 0 2px 6px rgba(30, 41, 59, 0.04)',
+    padding: '16px 20px 18px 20px',
   }
+
+  const authorBanner = (
+    <div
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: '6px',
+        background: 'linear-gradient(90deg, #eef2ff 0%, #e0f2fe 100%)',
+        border: '1px solid #c7d2fe',
+        borderRadius: '10px',
+        padding: '6px 12px',
+        marginBottom: '12px',
+        fontSize: '12.5px',
+        fontWeight: 700,
+        color: '#312e81',
+        letterSpacing: '0.3px',
+      }}
+    >
+      <Sparkles size={14} color="#4f46e5" />
+      <span>製作套件：邱文盛</span>
+    </div>
+  )
 
   // 畫面 1：設定介面
   if (showSettings) {
     return (
       <div style={shellStyle}>
         <div style={cardStyle}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px', borderBottom: '1px solid #f1f5f9', paddingBottom: '10px' }}>
-            <h2 style={{ color: '#1e1b4b', margin: 0, fontSize: '18px', fontWeight: 700 }}>⚙️ 偏好設定</h2>
-            <span style={{ fontSize: '11px', fontWeight: 600, background: '#ede9fe', color: '#5b21b6', padding: '2px 8px', borderRadius: '999px' }}>
+          {authorBanner}
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px', borderBottom: '1px solid #f1f5f9', paddingBottom: '10px' }}>
+            <h2 style={{ color: '#1e1b4b', margin: 0, fontSize: '17px', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <Settings size={18} color="#4f46e5" />
+              <span>偏好設定</span>
+            </h2>
+            <span style={{ fontSize: '11px', fontWeight: 700, background: '#ede9fe', color: '#5b21b6', padding: '2px 8px', borderRadius: '999px' }}>
               v1.0.4
             </span>
           </div>
 
-          <div style={{ marginBottom: '14px' }}>
+          <div style={{ marginBottom: '12px' }}>
             <label style={{ display: 'block', marginBottom: '5px', fontWeight: 600, fontSize: '13px', color: '#0f172a' }}>
               Groq API Key
             </label>
@@ -234,7 +260,7 @@ function App() {
             </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginBottom: '14px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginBottom: '12px' }}>
             <div>
               <label style={{ display: 'block', marginBottom: '5px', fontWeight: 600, fontSize: '13px', color: '#0f172a' }}>
                 自訂快捷鍵
@@ -289,7 +315,7 @@ function App() {
             </div>
           </div>
 
-          <div style={{ marginBottom: '18px', display: 'flex', alignItems: 'center', gap: '8px', background: '#f8fafc', padding: '10px 12px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
+          <div style={{ marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px', background: '#f8fafc', padding: '10px 12px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
             <input
               type="checkbox"
               id="autostart-chk"
@@ -315,16 +341,21 @@ function App() {
                 cursor: 'pointer',
                 fontWeight: 600,
                 fontSize: '13.5px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '4px',
               }}
             >
-              返回
+              <ArrowLeft size={15} />
+              <span>返回</span>
             </button>
             <button
               onClick={saveSettings}
               style={{
                 flex: 2,
                 padding: '10px',
-                background: '#4f46e5',
+                background: 'linear-gradient(135deg, #6366f1 0%, #4f46e5 100%)',
                 color: '#ffffff',
                 border: 'none',
                 borderRadius: '8px',
@@ -346,13 +377,15 @@ function App() {
     return (
       <div style={shellStyle}>
         <div style={cardStyle}>
-          <h2 style={{ color: '#1e1b4b', textAlign: 'center', margin: '0 0 6px 0', fontSize: '17px', fontWeight: 700 }}>
-            📝 連續上下文歷史紀錄
+          {authorBanner}
+          <h2 style={{ color: '#1e1b4b', textAlign: 'center', margin: '0 0 4px 0', fontSize: '17px', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+            <History size={18} color="#4f46e5" />
+            <span>連續上下文歷史紀錄</span>
           </h2>
           <p style={{ color: '#475569', fontSize: '12px', marginBottom: '12px', textAlign: 'center' }}>
             AI 校正時會參考下列前文維持同音字與術語連貫
           </p>
-          <div style={{ maxHeight: '240px', overflowY: 'auto', border: '1px solid #cbd5e1', borderRadius: '8px', padding: '10px 12px', background: '#f8fafc' }}>
+          <div style={{ maxHeight: '220px', overflowY: 'auto', border: '1px solid #cbd5e1', borderRadius: '10px', padding: '10px 12px', background: '#f8fafc' }}>
             {historyList.length === 0 ? (
               <p style={{ color: '#64748b', textAlign: 'center', padding: '24px 0', fontSize: '13px' }}>
                 尚無對話記憶紀錄
@@ -369,15 +402,17 @@ function App() {
           <div style={{ display: 'flex', gap: '8px', marginTop: '14px' }}>
             <button
               onClick={() => setShowHistory(false)}
-              style={{ flex: 1, padding: '10px', background: '#e2e8f0', color: '#1e293b', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 600, fontSize: '13.5px' }}
+              style={{ flex: 1, padding: '10px', background: '#e2e8f0', color: '#1e293b', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 600, fontSize: '13.5px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px' }}
             >
-              返回
+              <ArrowLeft size={15} />
+              <span>返回</span>
             </button>
             <button
               onClick={clearHistory}
-              style={{ flex: 1, padding: '10px', background: '#dc2626', color: '#ffffff', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 700, fontSize: '13.5px' }}
+              style={{ flex: 1, padding: '10px', background: '#dc2626', color: '#ffffff', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 700, fontSize: '13.5px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5px' }}
             >
-              🗑️ 清空記憶
+              <Trash2 size={15} />
+              <span>清空記憶</span>
             </button>
           </div>
         </div>
@@ -389,7 +424,9 @@ function App() {
   return (
     <div style={shellStyle}>
       <div style={{ ...cardStyle, textAlign: 'center' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
+        {authorBanner}
+
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
           <span style={{ fontSize: '11.5px', fontWeight: 700, background: '#ede9fe', color: '#5b21b6', padding: '3px 10px', borderRadius: '999px' }}>
             v1.0.4 正式版
           </span>
@@ -404,31 +441,35 @@ function App() {
               padding: '4px 10px',
               borderRadius: '8px',
               cursor: 'pointer',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '5px',
             }}
           >
-            📝 歷史紀錄 ({historyList.length})
+            <History size={13} color="#4f46e5" />
+            <span>歷史紀錄 ({historyList.length})</span>
           </button>
         </div>
 
-        <h1 style={{ color: '#1e1b4b', fontSize: '26px', fontWeight: 800, margin: '2px 0 4px 0', letterSpacing: '-0.3px' }}>
-          VoiceType
+        <h1 style={{ color: '#1e1b4b', fontSize: '26px', fontWeight: 800, margin: '0 0 3px 0', letterSpacing: '-0.3px' }}>
+          VoiceType 2
         </h1>
-        <p style={{ color: '#475569', fontSize: '13px', fontWeight: 500, marginBottom: '22px' }}>
+        <p style={{ color: '#475569', fontSize: '12.5px', fontWeight: 500, marginBottom: '18px' }}>
           全域 AI 繁體中文語音輸入工具
         </p>
 
         <button
           onClick={handleButton}
+          className={isRecording ? 'mic-btn-recording' : 'mic-btn-idle'}
           style={{
-            width: '96px',
-            height: '96px',
+            width: '92px',
+            height: '92px',
             borderRadius: '50%',
             border: isRecording ? '4px solid #fecaca' : '4px solid #e0e7ff',
             background: isRecording
               ? 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)'
               : 'linear-gradient(135deg, #6366f1 0%, #4f46e5 100%)',
             color: '#ffffff',
-            fontSize: '36px',
             cursor: 'pointer',
             margin: '0 auto',
             display: 'flex',
@@ -437,20 +478,19 @@ function App() {
             boxShadow: isRecording
               ? '0 8px 20px rgba(220, 38, 38, 0.35)'
               : '0 8px 20px rgba(79, 70, 229, 0.3)',
-            transition: 'transform 0.12s ease, box-shadow 0.12s ease',
           }}
         >
-          {isRecording ? '⏹' : '🎤'}
+          {isRecording ? <Square size={32} fill="#ffffff" /> : <Mic size={36} />}
         </button>
 
         <div
           style={{
             ...statusBoxStyle,
-            marginTop: '20px',
-            padding: '10px 12px',
+            marginTop: '18px',
+            padding: '9px 12px',
             borderRadius: '10px',
             fontWeight: 600,
-            fontSize: '13.5px',
+            fontSize: '13px',
             lineHeight: 1.4,
             wordBreak: 'break-word',
           }}
@@ -458,7 +498,7 @@ function App() {
           {status}
         </div>
 
-        <div style={{ marginTop: '14px', fontSize: '12.5px', color: '#334155', fontWeight: 500 }}>
+        <div style={{ marginTop: '12px', fontSize: '12.5px', color: '#334155', fontWeight: 500 }}>
           按住{' '}
           <kbd
             style={{
@@ -479,7 +519,7 @@ function App() {
           說話，鬆開自動輸入
         </div>
 
-        <div style={{ marginTop: '18px', paddingTop: '14px', borderTop: '1px solid #f1f5f9' }}>
+        <div style={{ marginTop: '16px', paddingTop: '12px', borderTop: '1px solid #f1f5f9' }}>
           <button
             onClick={() => {
               setApiKeyInput(config.groq_api_key)
@@ -498,9 +538,14 @@ function App() {
               cursor: 'pointer',
               fontWeight: 600,
               fontSize: '13px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '6px',
             }}
           >
-            ⚙️ 偏好設定（API Key・快捷鍵・開機啟動）
+            <Settings size={15} color="#4f46e5" />
+            <span>偏好設定（API Key・快捷鍵・開機啟動）</span>
           </button>
         </div>
       </div>

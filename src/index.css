@@ -14,7 +14,39 @@ html, body, #root {
 
 body {
   font-family: 'Microsoft JhengHei UI', 'Microsoft JhengHei', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  background: #f1f5f9;
+  background:
+    radial-gradient(circle at 12% 12%, rgba(199, 210, 254, 0.55) 0%, transparent 45%),
+    radial-gradient(circle at 88% 88%, rgba(186, 230, 253, 0.55) 0%, transparent 45%),
+    #f1f5f9;
   color: #0f172a;
   -webkit-font-smoothing: antialiased;
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 16px rgba(239, 68, 68, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+
+.mic-btn-idle {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mic-btn-idle:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(79, 70, 229, 0.36) !important;
+}
+
+.mic-btn-idle:active {
+  transform: scale(0.96);
+}
+
+.mic-btn-recording {
+  animation: pulse-ring 1.4s infinite;
 }

@@ -13,7 +13,7 @@
       {
         "title": "VoiceType",
         "width": 400,
-        "height": 500,
+        "height": 525,
         "resizable": false,
         "decorations": true,
         "center": true

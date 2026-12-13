@@ -78,5 +78,6 @@ team_execution:
 - 美工 UI：移除 `index.css` 紫色漸層背景，改用 `#f1f5f9` 淺灰底＋純白卡片與高對比深色文字，修正紫底灰字不易辨識問題。
 - 圖片與手冊修復：重製 `語音轉文字方案比較資訊圖表.png`（1536×1024）與 `assets/` 高清介面截圖（`啟動畫面截圖.png`、`安裝版視窗渲染.png`、`安裝版啟動畫面.png`）；`VoiceType2-圖文使用手冊.html` 改為 Base64 內嵌圖片可獨立開啟。
 - 結案 Skill 沉澱：已建立全域 `project-wrapup-shipper` 並同步至本機與雲端技能庫（通過資安掃描）。
+- 開機自啟動修復（2026-12-13）：`autostart.rs` 已補上 `StartupApproved\Run` 啟用寫入（`0x02`）與停用檢查，並已於本機重新安裝至 `%LOCALAPPDATA%\VoiceType\voice-type.exe`，實測 `Run` 與 `StartupApproved` 皆已啟用。
 - 風險與待處理：`autostart` 若指向 H: 雲端硬碟仍可能受開機掛載時機影響；`VoiceType2-圖文使用手冊.docx` 因使用者端 Word 開啟鎖檔中尚未覆寫本機（新版已產出於 `C:\temp\VoiceType2-User-Manual.docx` 並已上傳 GitHub Release）。
 

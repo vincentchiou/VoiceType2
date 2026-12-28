@@ -10,7 +10,7 @@
 - **目前版本**：v1.0.5（多引擎與領域智慧校正升級版）
 - **最後更新時間**：2026-12-28
 - **專案模式 (mode)**：`maintenance_and_distribution`
-- **當前階段 (phase)**：`source_and_docs_synced_pending_rust_build`
+- **當前階段 (phase)**：`ship_and_handoff_complete`
 - **鎖定範圍 (scope_lock)**：`core_pipeline_stable` (F7~F12 全域鉤子、多供應商 STT/LLM 校準、即時聲頻波形、自訂記憶歷程)
 
 ---
@@ -88,5 +88,5 @@ team_execution:
 - **多供應商與模型選擇**：`api.rs`、`lib.rs`、`App.tsx` 支援 STT（Groq / OpenAI）與 LLM（Groq / OpenAI / LM Studio / Ollama）分離設定、模型列表偵測與手動輸入。
 - **即時聲頻動畫**：`audio.rs` 透過 `AtomicU32` 計算即時 RMS 音量，`lib.rs` 熱鍵管線同步 emit `recording-state`，`App.tsx` 呈現 9 段動態聲頻波形。
 - **一鍵安裝與文件同步**：修正 `一鍵安裝.bat` 支援自動偵測新版與既有安裝檔；同步更新 `CHANGELOG.md`、`STATE.md`、`README.md`、`使用說明.md`、`voicetype-config.example.json`。
-- **驗證與環境阻塞**：前端 `tsc && vite build` 通過（0 錯誤）；因本機目前未安裝 `rustc` / `cargo` 與 Visual Studio Build Tools，尚未編譯新版 `voice-type.exe` 與 `VoiceType_1.0.5_x64-setup.exe`。
+- **驗證與環境狀態**：前端 `tsc && vite build` 通過（0 錯誤）；本機已安裝 `Rust 1.101.0` 與 `Visual Studio 2022 Build Tools`，完成 `npm run tauri build`（0 錯誤），產出 `voice-type.exe` 與 `VoiceType_1.0.5_x64-setup.exe`，並已同步更新雲端發布包（含 `SHA256.txt` 與 `VoiceType2-v1.0.5-發布給親友.zip`）及 GitHub Repo。
 

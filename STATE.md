@@ -7,11 +7,11 @@
 ## 📌 基本資訊 (Meta)
 
 - **專案名稱**：VoiceType2（AI 全域語音打字工具）
-- **目前版本**：v1.0.4（旗艦正式版）
-- **最後更新時間**：2026-11-27
+- **目前版本**：v1.0.5（多引擎與領域智慧校正升級版）
+- **最後更新時間**：2026-12-28
 - **專案模式 (mode)**：`maintenance_and_distribution`
-- **當前階段 (phase)**：`ship_and_handoff_complete`
-- **鎖定範圍 (scope_lock)**：`core_pipeline_stable` (F7~F12 全域鉤子、Whisper+LLaMA 雙層繁中校準、自訂記憶歷程)
+- **當前階段 (phase)**：`source_and_docs_synced_pending_rust_build`
+- **鎖定範圍 (scope_lock)**：`core_pipeline_stable` (F7~F12 全域鉤子、多供應商 STT/LLM 校準、即時聲頻波形、自訂記憶歷程)
 
 ---
 
@@ -27,6 +27,10 @@
    - *決策理由*：`voicetype-config.json` 包含使用者真實 Groq API Key，必須嚴格列入 `.gitignore`，且發布包腳本 `package-release.ps1` 實作主動攔截阻擋，防止任何個人金鑰打包外洩。
 5. **[ADR-005] 動態虛擬按鍵映射 (F7~F12)**：
    - *決策理由*：筆電使用者常因 F9 綁定螢幕亮度或靜音而衝突，改用 `AtomicU32` 動態更新虛擬鍵碼，設定後免重啟即刻切換生效。
+6. **[ADR-006] 多供應商 AI 路由與本地 LLM 相容層**：
+   - *決策理由*：除 Groq 免費雲端外，使用者需連接 OpenAI 及本地 LM Studio / Ollama（隱私與離線校正）。統一採用 OpenAI 相容 `/chat/completions` 與 `/models` 介面（Ollama 額外支援 `/api/tags` 偵測），並將 STT（Groq / OpenAI Whisper）與 LLM 解耦，讓本地 LLM 也能搭配雲端 Whisper 使用。
+7. **[ADR-007] Lock-Free 即時音量計算與聲頻波形**：
+   - *決策理由*：於 `cpal` 音訊回呼直接計算 RMS 並透過 `AtomicU32` 暴露給 `get_audio_level` 指令，避免鎖競爭影響錄音穩定度，同時支援按鈕與全域快捷鍵同步觸發波形動畫。
 
 ---
 
@@ -79,5 +83,10 @@ team_execution:
 - 圖片與手冊修復：重製 `語音轉文字方案比較資訊圖表.png`（1536×1024）與 `assets/` 高清介面截圖（`啟動畫面截圖.png`、`安裝版視窗渲染.png`、`安裝版啟動畫面.png`）；`VoiceType2-圖文使用手冊.html` 改為 Base64 內嵌圖片可獨立開啟。
 - 結案 Skill 沉澱：已建立全域 `project-wrapup-shipper` 並同步至本機與雲端技能庫（通過資安掃描）。
 - 開機自啟動修復（2026-12-13）：`autostart.rs` 已補上 `StartupApproved\Run` 啟用寫入（`0x02`）與停用檢查，並已於本機重新安裝至 `%LOCALAPPDATA%\VoiceType\voice-type.exe`，實測 `Run` 與 `StartupApproved` 皆已啟用。
-- 風險與待處理：`autostart` 若指向 H: 雲端硬碟仍可能受開機掛載時機影響；`VoiceType2-圖文使用手冊.docx` 因使用者端 Word 開啟鎖檔中尚未覆寫本機（新版已產出於 `C:\temp\VoiceType2-User-Manual.docx` 並已上傳 GitHub Release）。
+## 2026-12-28 v1.0.5 升級與 `/onestack-team` 總檢查
+- **領域校正與人名鎖定**：更新 `api.rs` Whisper prompt 與 LLM `system_prompt`，強化上下文連貫修正、科技／AI／創客／教育關鍵字修正，並鎖定「科技教育聊聊天」、「稻香國小邱文盛老師」、「佛光大學許惠美教授」、「S4A協會會長江昭漢」、「楊心國小鄭之婷」。
+- **多供應商與模型選擇**：`api.rs`、`lib.rs`、`App.tsx` 支援 STT（Groq / OpenAI）與 LLM（Groq / OpenAI / LM Studio / Ollama）分離設定、模型列表偵測與手動輸入。
+- **即時聲頻動畫**：`audio.rs` 透過 `AtomicU32` 計算即時 RMS 音量，`lib.rs` 熱鍵管線同步 emit `recording-state`，`App.tsx` 呈現 9 段動態聲頻波形。
+- **一鍵安裝與文件同步**：修正 `一鍵安裝.bat` 支援自動偵測新版與既有安裝檔；同步更新 `CHANGELOG.md`、`STATE.md`、`README.md`、`使用說明.md`、`voicetype-config.example.json`。
+- **驗證與環境阻塞**：前端 `tsc && vite build` 通過（0 錯誤）；因本機目前未安裝 `rustc` / `cargo` 與 Visual Studio Build Tools，尚未編譯新版 `voice-type.exe` 與 `VoiceType_1.0.5_x64-setup.exe`。
 

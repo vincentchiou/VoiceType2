@@ -1,6 +1,6 @@
 {
   "productName": "VoiceType",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "identifier": "com.voicetype.app",
   "build": {
     "beforeDevCommand": "npm run dev",
@@ -12,8 +12,8 @@
     "windows": [
       {
         "title": "VoiceType",
-        "width": 400,
-        "height": 525,
+        "width": 420,
+        "height": 620,
         "resizable": false,
         "decorations": true,
         "center": true

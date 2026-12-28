@@ -4,6 +4,23 @@
 
 ---
 
+## [v1.0.5] - 2026-12-28 (多引擎與領域智慧校正升級版)
+
+### 🌟 新增功能
+- **多供應商 API 與本地模型支援**：
+  - **語音辨識 (STT)**：支援 `Groq Whisper`（`whisper-large-v3-turbo` / `whisper-large-v3`）與 `OpenAI Whisper`（`whisper-1` / `gpt-4o-mini-transcribe` / `gpt-4o-transcribe`）。
+  - **文字校正 (LLM)**：新增 `OpenAI`、本地 `LM Studio`（預設 `http://localhost:1234/v1`）、本地 `Ollama`（預設 `http://localhost:11434/v1`），並保留 `Groq` 雲端選項。
+  - **動態模型偵測與選擇**：設定頁支援一鍵「偵測模型」從雲端或本地伺服器抓取可用模型列表，並可透過下拉選單或手動輸入指定模型。
+- **科技／AI／創客／教育領域深度校正與人名鎖定**：
+  - 強化上下文（Context）同音詞與語意連貫判斷，並於 Whisper `prompt` 與 LLM `system prompt` 雙層注入領域關鍵字（AI/LLM/Arduino/ESP32/S4A/Scratch/Micro:bit/3D列印/雷射切割/108課綱/STEAM 等）。
+  - 鎖定節目與常見成員專有名詞，杜絕同音誤植：**科技教育聊聊天**、**稻香國小邱文盛老師**、**佛光大學許惠美教授**、**S4A協會會長江昭漢**、**楊心國小鄭之婷**。
+- **即時語音聲頻波形動畫**：
+  - 後端 `cpal` 音訊串流新增 lock-free `AtomicU32` RMS 音量計算（`get_audio_level`），錄音時主視窗即時呈現 9 段動態聲頻波形動畫，且快捷鍵（F9 等）觸發錄音亦同步顯示狀態。
+- **一鍵安裝腳本強化**：
+  - 更新 `一鍵安裝.bat`，自動偵測 `VoiceType_1.0.5_x64-setup.exe` 或既有 `VoiceType_*_x64-setup.exe` 安裝檔，並更新多引擎設定引導。
+
+---
+
 ## [v1.0.4] - 2026-11-27 (旗艦升級版)
 
 ### 🌟 新增功能

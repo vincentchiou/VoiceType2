@@ -11,7 +11,7 @@
 
 | 方式 | 檔案 | 說明 |
 |------|------|------|
-| **A. 安裝版（推薦）** | `VoiceType_1.0.4_x64-setup.exe` | 雙擊安裝；若缺 WebView2 會自動下載安裝，全新 Win10／Win11 都可用 |
+| **A. 一鍵安裝版（推薦）** | `一鍵安裝.bat` / `VoiceType_1.0.5_x64-setup.exe` | 雙擊安裝；若缺 WebView2 會自動下載安裝，全新 Win10／Win11 都可用 |
 | B. 免安裝版 | `voice-type.exe` | 直接執行；需該電腦已有 WebView2（Win10 1803＋／Win11 內建通常有） |
 
 兩種方式**都需要**：麥克風＋網路＋Groq API Key（免費申請：https://console.groq.com）。
@@ -30,7 +30,7 @@
 
 ### 設定檔
 
-`voicetype-config.json`（與 exe 同目錄，自動產生）：
+`%APPDATA%\VoiceType\voicetype-config.json`（程式自動建立，免安裝版與安裝版共用）：
 
 ```json
 {

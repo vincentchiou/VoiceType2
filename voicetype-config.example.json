@@ -1,0 +1,14 @@
+{
+  "groq_api_key": "",
+  "openai_api_key": "",
+  "stt_provider": "groq",
+  "stt_model": "whisper-large-v3-turbo",
+  "llm_provider": "groq",
+  "llm_model": "llama-3.1-8b-instant",
+  "lmstudio_url": "http://localhost:1234/v1",
+  "ollama_url": "http://localhost:11434/v1",
+  "auto_correct": true,
+  "auto_start": false,
+  "hotkey": "F9",
+  "context_sentences": 5
+}

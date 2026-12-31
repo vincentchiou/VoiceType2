@@ -8,7 +8,7 @@
 
 - **專案名稱**：VoiceType2（AI 全域語音打字工具）
 - **目前版本**：v1.0.5（多引擎與領域智慧校正升級版）
-- **最後更新時間**：2026-12-28
+- **最後更新時間**：2026-12-31
 - **專案模式 (mode)**：`maintenance_and_distribution`
 - **當前階段 (phase)**：`ship_and_handoff_complete`
 - **鎖定範圍 (scope_lock)**：`core_pipeline_stable` (F7~F12 全域鉤子、多供應商 STT/LLM 校準、即時聲頻波形、自訂記憶歷程)
@@ -89,4 +89,9 @@ team_execution:
 - **即時聲頻動畫**：`audio.rs` 透過 `AtomicU32` 計算即時 RMS 音量，`lib.rs` 熱鍵管線同步 emit `recording-state`，`App.tsx` 呈現 9 段動態聲頻波形。
 - **一鍵安裝與文件同步**：修正 `一鍵安裝.bat` 支援自動偵測新版與既有安裝檔；同步更新 `CHANGELOG.md`、`STATE.md`、`README.md`、`使用說明.md`、`voicetype-config.example.json`。
 - **驗證與環境狀態**：前端 `tsc && vite build` 通過（0 錯誤）；本機已安裝 `Rust 1.101.0` 與 `Visual Studio 2022 Build Tools`，完成 `npm run tauri build`（0 錯誤），產出 `voice-type.exe` 與 `VoiceType_1.0.5_x64-setup.exe`，並已同步更新雲端發布包（含 `SHA256.txt` 與 `VoiceType2-v1.0.5-發布給親友.zip`）及 GitHub Repo。
+
+## 2026-12-31 v1.0.5 使用說明書與資訊圖卡全面升級 (`/onestack-team`)
+- **UI 實景截圖更新**：以 Playwright 渲染 `C:\temp\VoiceType2\dist` 最新 v1.0.5 介面，更新 `assets/啟動畫面截圖.png`、`assets/安裝版啟動畫面.png` 與 `assets/安裝版視窗渲染.png`（呈現 STT/LLM 多引擎設定、偵測模型與 v1.0.5 主視窗）。
+- **資訊圖卡重製**：透過影像生成管線重繪並轉存 `VoiceType2 語音輸入安裝教學.png`（1344×756）與 `語音轉文字方案比較資訊圖表.png`（1248×832），完整涵蓋 v1.0.5 多引擎（Groq / OpenAI / LM Studio / Ollama）、9 段即時聲頻波形、一鍵安裝.bat 與領域術語／人名鎖定。
+- **三格式使用手冊同步**：全面更新 `使用說明.md`、`VoiceType2-圖文使用手冊.html`（4 張高清圖片 Base64 內嵌，Playwright 實測 4/4 載入成功）與 `VoiceType2-圖文使用手冊.docx`，清除所有 v1.0.4 與舊版 F9 寫死／設定檔路徑過時說明。
 
